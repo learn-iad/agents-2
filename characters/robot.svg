@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" class="robot-art" role="img" aria-label="Робот Макс">
+<style>
+.rb-head{transform-origin:150px 190px;animation:r5-tilt 6s ease-in-out infinite}
+.rb-eyes{animation:r5-look 8s ease-in-out infinite}
+.rb-eye{transform-box:fill-box;transform-origin:50% 50%;animation:r5-blink 5s infinite;transition:fill .3s}
+.rb-smile{opacity:0;animation:r5-smile 8s ease-in-out infinite}
+.rb-glint{animation:r5-glint 4.5s ease-in-out infinite}
+.rb-hand-r{animation:r5-tap 3.2s ease-in-out infinite}
+.rb-hand-l{animation:r5-tap 3.2s ease-in-out 1.6s infinite}
+.rb-pulse{animation:r5-pulse 2.4s ease-in-out infinite}
+.rb-brow{animation:r5-brow 8s ease-in-out infinite}
+.is-happy .rb-eye{animation:none;transform:scaleY(.45);fill:#3dffa8}
+.is-happy .rb-smile{animation:none;opacity:1;stroke:#3dffa8}
+.is-wrong .rb-eye{fill:#ff6b6b}
+.is-wrong .rb-head{animation:r5-shake .45s ease-in-out}
+.is-talking .rb-smile{animation:r5-talk .5s ease-in-out infinite}
+@keyframes r5-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}65%{transform:rotate(2.5deg)}}
+@keyframes r5-look{0%,15%,45%,100%{transform:translateX(0)}22%,38%{transform:translateX(-7px)}55%,75%{transform:translateX(7px)}}
+@keyframes r5-blink{0%,44%,50%,88%,94%,100%{transform:scaleY(1)}47%,91%{transform:scaleY(.1)}}
+@keyframes r5-smile{0%,36%,64%,100%{opacity:0}42%,58%{opacity:1}}
+@keyframes r5-glint{0%{transform:translateX(-120px)}55%,100%{transform:translateX(150px)}}
+@keyframes r5-tap{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-4px)}86%{transform:translateY(0)}}
+@keyframes r5-pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes r5-brow{0%,36%,64%,100%{transform:translateY(0)}42%,58%{transform:translateY(-4px)}}
+@keyframes r5-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes r5-talk{0%,100%{opacity:.5}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.robot-art *{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="r5-shell" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e8edf2"/><stop offset="1" stop-color="#b9c4cf"/></linearGradient>
+<linearGradient id="r5-face" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#232a2a"/><stop offset=".6" stop-color="#090c0c"/><stop offset="1" stop-color="#040606"/></linearGradient>
+<filter id="r5-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="r5-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>
+<clipPath id="r5-clip"><path d="M150 62 C186 62 210 80 210 108 C210 138 186 160 150 160 C114 160 90 138 90 108 C90 80 114 62 150 62 Z"/></clipPath>
+</defs>
+<g filter="url(#r5-shadow)">
+<path d="M30 262 C34 216 84 194 150 194 C216 194 266 216 270 262 Z" fill="url(#r5-shell)"/>
+<path d="M60 222 C70 212 84 206 96 204 L92 262 L56 262 Z M240 222 C230 212 216 206 204 204 L208 262 L244 262 Z" fill="#141414" opacity=".85"/>
+<path d="M150 204 L150 262" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
+<path d="M140 230 L150 238 L160 230" stroke="#3dffa8" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="128" y="160" width="44" height="44" rx="12" fill="#141414"/>
+<path d="M130 172 h40 M130 182 h40 M130 192 h40" stroke="#2c2c2c" stroke-width="3"/>
+<path d="M116 196 Q150 214 184 196 L178 208 Q150 222 122 208 Z" fill="#101010"/>
+<g class="rb-head">
+<path d="M150 18 C196 18 226 52 226 100 C226 142 206 170 176 180 L124 180 C94 170 74 142 74 100 C74 52 104 18 150 18 Z" fill="url(#r5-shell)"/>
+<ellipse cx="124" cy="48" rx="28" ry="14" fill="#fff" opacity=".55" transform="rotate(-18 124 48)"/>
+<ellipse cx="76" cy="106" rx="7" ry="18" fill="#1a1a1a"/><ellipse cx="224" cy="106" rx="7" ry="18" fill="#1a1a1a"/><ellipse class="rb-pulse" cx="76" cy="106" rx="10" ry="21" fill="none" stroke="#3dffa8" stroke-width="2.5" filter="url(#r5-glow)"/><ellipse class="rb-pulse" cx="224" cy="106" rx="10" ry="21" fill="none" stroke="#3dffa8" stroke-width="2.5" filter="url(#r5-glow)"/>
+<path d="M150 62 C186 62 210 80 210 108 C210 138 186 160 150 160 C114 160 90 138 90 108 C90 80 114 62 150 62 Z" fill="url(#r5-face)" />
+<g clip-path="url(#r5-clip)"><path d="M100 80 C120 68 180 68 200 80 C180 74 120 74 100 80 Z" fill="#fff" opacity=".2"/><g transform="skewX(-20)"><rect class="rb-glint" x="150" y="40" width="20" height="140" fill="#fff" opacity=".13"/></g></g>
+<path d="M110 148 Q150 158 190 148" stroke="#3dffa8" stroke-width="2" fill="none" opacity=".45" class="rb-pulse"/>
+<g class="rb-eyes" filter="url(#r5-glow)"><rect class="rb-eye" x="115.0" y="100" width="24" height="10" rx="5.0" fill="#3dffa8"/><rect class="rb-eye" x="161.0" y="100" width="24" height="10" rx="5.0" fill="#3dffa8"/></g>
+
+<path class="rb-smile" d="M134 134 Q150 144 166 134" stroke="#3dffa8" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#r5-glow)"/>
+
+</g>
+<g class="rb-hand-l"><path d="M44 238 Q70 224 104 234 L106 250 L42 250 Z" fill="url(#r5-shell)"/><rect x="48" y="240" width="12" height="24" rx="6" fill="#141414"/><rect x="62" y="240" width="12" height="24" rx="6" fill="#141414"/><rect x="76" y="240" width="12" height="24" rx="6" fill="#141414"/><rect x="90" y="240" width="12" height="24" rx="6" fill="#141414"/></g>
+<g class="rb-hand-r"><path d="M256 238 Q230 224 196 234 L194 250 L258 250 Z" fill="url(#r5-shell)"/><rect x="198" y="240" width="12" height="24" rx="6" fill="#141414"/><rect x="212" y="240" width="12" height="24" rx="6" fill="#141414"/><rect x="226" y="240" width="12" height="24" rx="6" fill="#141414"/><rect x="240" y="240" width="12" height="24" rx="6" fill="#141414"/></g>
+</g></svg>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1628" />
+  <title>Рабочий стол: задача — агент</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      if (location.protocol === 'file:') {
+        location.replace('http://localhost:8765/' + location.search + location.hash);
+      }
+    })();
+  </script>
+</head>
+<body class="noise-low">
+
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <button type="button" class="brand-badge" id="brandBadge" aria-label="Прогресс по курсу" aria-valuemin="88" aria-valuemax="100" aria-valuenow="88" title="Прогресс модуля курса">
+        <span class="brand-badge-bar" id="brandBadgeBar" aria-hidden="true"></span>
+        <span class="brand-badge-text" id="brandBadgeText">88%</span>
+      </button>
+      <h1 id="pageTitle">Рабочий стол</h1>
+      <p class="subtitle" id="pageSubtitle">Выберите агента под задачу</p>
+    </div>
+    <div class="hud" aria-label="Прогресс">
+      <div class="hud-mission">Задача <strong id="missionNum">0</strong> / <strong id="missionTotal">7</strong></div>
+      <div class="hud-xp"><span id="xpValue">0</span> XP</div>
+      <div class="hud-level" id="levelName">Стажёр</div>
+    </div>
+  </header>
+
+  <main class="playfield">
+    <section class="intro-overlay" id="phaseIntro">
+      <article class="intro-card">
+        <p class="intro-kicker">Тренажёр</p>
+        <h2>Как выбрать агента</h2>
+        <p class="intro-lead">Короткое упражнение за рабочим компьютером.</p>
+        <ul class="intro-steps">
+          <li><strong>Поручение.</strong> Начальник озвучит задачу — дочитайте и нажмите «Приступить к работе».</li>
+          <li><strong>Выбор.</strong> В доке внизу экрана откройте GigaChat, Z.ai, Qwen или Arena.</li>
+          <li><strong>Подсказка.</strong> Макс иногда выглядывает сверху монитора. Нажмите на него — он поможет разобраться.</li>
+        </ul>
+        <button type="button" class="btn btn-primary intro-cta" id="btnStart">Сесть за стол</button>
+      </article>
+    </section>
+
+    <section class="desk-scene" id="phaseDesk" hidden>
+      <div class="workstation" id="workstation">
+        <div class="desk-plank" aria-hidden="true">
+          <span class="desk-edge"></span>
+          <span class="desk-shadow"></span>
+        </div>
+
+        <div class="monitor-rig">
+          <div class="monitor-shell">
+            <div class="max-help" id="maxHelp" hidden>
+              <p id="maxHelpText"></p>
+            </div>
+
+            <div class="monitor-frame">
+            <div class="monitor-bezel-camera" aria-hidden="true"></div>
+            <div class="monitor">
+              <div class="menubar">
+                <span class="menubar-logo">⊞ Windows · Корп</span>
+                <span class="menubar-clock" id="menubarClock">09:00</span>
+              </div>
+              <div class="desktop win-desktop" id="desktop"></div>
+              <div class="taskbar" aria-hidden="true">
+                <span class="taskbar-start">⊞</span>
+              </div>
+              <div class="dock" id="dock" role="toolbar" aria-label="Агенты"></div>
+              <div class="agent-window" id="agentWindow" hidden>
+                <header class="agent-window-bar">
+                  <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <img id="agentWindowIcon" alt="" width="18" height="18" />
+                  <span id="agentWindowTitle">GigaChat</span>
+                </header>
+                <div class="agent-window-body">
+                  <div class="fake-loader"></div>
+                  <p class="fake-status" id="fakeStatus">Подключаем агента…</p>
+                </div>
+              </div>
+              <div class="deco-window" id="decoWindow" hidden>
+                <header class="agent-window-bar">
+                  <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span id="decoWindowTitle">Проводник</span>
+                </header>
+                <div class="agent-window-body deco-window-body" id="decoWindowBody"></div>
+              </div>
+            </div>
+            <div class="max-peek-clip">
+              <button type="button" class="max-peek" id="maxPeek" aria-label="Позвать робота Макса за подсказкой" aria-expanded="false">
+                <span class="max-figure" id="maxFigure"></span>
+              </button>
+            </div>
+            </div>
+          </div>
+          <div class="monitor-chin" aria-hidden="true"></div>
+          <div class="monitor-neck" aria-hidden="true"></div>
+          <div class="monitor-base" aria-hidden="true"></div>
+        </div>
+
+        <div class="desk-props" aria-hidden="true">
+          <span class="prop-keyboard"></span>
+          <span class="prop-mouse"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-overlay" id="distractionModal" hidden role="dialog" aria-modal="true" aria-labelledby="distractionTitle">
+      <div class="modal-card">
+        <h3 id="distractionTitle">Рабочий день не ждёт</h3>
+        <p id="distractionText"></p>
+        <button type="button" class="btn btn-primary" id="btnDistractionOk">Понятно, к задаче</button>
+      </div>
+    </div>
+
+    <section class="finish-card" id="phaseFinish" hidden>
+      <h2>Смена завершена</h2>
+      <p id="finishSummary"></p>
+      <p class="robot-finish-line" id="finishMaxLine"></p>
+      <div class="finish-actions">
+        <button type="button" class="btn btn-primary" id="btnRetry">Пройти ещё раз</button>
+        <a class="btn btn-secondary" id="btnBackLms" href="https://lms.reso.ru/">Вернуться к обучению</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="boss-overlay" id="bossOverlay" hidden>
+    <div class="boss-overlay-blur" aria-hidden="true"></div>
+    <div class="boss-modal" role="dialog" aria-modal="true" aria-labelledby="bossSpeechLabel">
+      <div class="boss-svg boss-enter" id="bossFigure" aria-hidden="true"></div>
+      <div class="boss-speech">
+        <span class="boss-speech-label" id="bossSpeechLabel">Начальник</span>
+        <p id="bossText"></p>
+        <button type="button" class="btn btn-primary btn-mission-start" id="btnMissionStart" disabled>Приступить к работе</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-hidden="true"></div>
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+  <script src="exercise-data.js?v=7"></script>
+  <script src="app.js?v=9"></script>
+</body>
+</html>
