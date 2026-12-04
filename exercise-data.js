@@ -2,8 +2,6 @@ const EXERCISE_META = {
   moduleId: 'agents-rf-desk-v2',
   title: 'Рабочий стол: задача — агент',
   subtitle: 'Откройте нужный сервис на компьютере',
-  /** Прогресс курса на старте этого блока (далее растёт до 100% по мере задач) */
-  courseStepStart: 88,
   maxXp: 245,
   missionsTotal: 7,
 };

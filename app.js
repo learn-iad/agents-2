@@ -91,20 +91,17 @@
   }
 
   function getCourseProgressPct() {
-    const start = EXERCISE_META.courseStepStart ?? 88;
-    const span = 100 - start;
     if (state.completed) return 100;
     const moduleRatio = EXERCISE_META.maxXp > 0 ? Math.min(1, state.xp / EXERCISE_META.maxXp) : 0;
-    return Math.min(100, Math.round(start + moduleRatio * span));
+    return Math.min(100, Math.round(moduleRatio * 100));
   }
 
   function updateCourseBadge() {
     if (!els.brandBadge) return;
-    const start = EXERCISE_META.courseStepStart ?? 88;
     const pct = getCourseProgressPct();
     const label = `${pct}%`;
     const tasksDone = state.completed ? BOSS_MISSIONS.length : Math.min(missionIndex, BOSS_MISSIONS.length);
-    const prev = Number(els.brandBadge.dataset.pct || start);
+    const prev = Number(els.brandBadge.dataset.pct || 0);
 
     if (els.brandBadgeText) els.brandBadgeText.textContent = label;
     else els.brandBadge.textContent = label;
@@ -112,13 +109,11 @@
     els.brandBadge.dataset.pct = String(pct);
     els.brandBadge.style.setProperty('--badge-pct', String(pct));
     els.brandBadge.setAttribute('aria-valuenow', String(pct));
-    els.brandBadge.setAttribute('aria-valuemin', String(start));
+    els.brandBadge.setAttribute('aria-valuemin', '0');
     els.brandBadge.title = `Прогресс модуля: ${pct}% · задачи ${tasksDone} / ${BOSS_MISSIONS.length} · ${state.xp} XP`;
 
     if (els.brandBadgeBar) {
-      const span = 100 - start;
-      const fill = span > 0 ? ((pct - start) / span) * 100 : 100;
-      els.brandBadgeBar.style.width = `${Math.min(100, Math.max(0, fill))}%`;
+      els.brandBadgeBar.style.width = `${pct}%`;
     }
 
     if (pct > prev) {
